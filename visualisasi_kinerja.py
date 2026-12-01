@@ -53,9 +53,9 @@ def buat_grafik_grouped_bar(data_dict, mode_list, nama_metrik, judul_grafik, lab
     n_mode = len(mode_list)
     
     x = np.arange(n_instrumen)
-    lebar_batang = 0.18
+    lebar_batang = 0.205
     
-    fig, ax = plt.subplots(figsize=(10.5, 6), dpi=300)
+    fig, ax = plt.subplots(figsize=(10.2, 5.9), dpi=300)
     ax.set_axisbelow(True)
     
     # Grid latar belakang berupa garis putus-putus tipis pada sumbu nilai
@@ -87,43 +87,56 @@ def buat_grafik_grouped_bar(data_dict, mode_list, nama_metrik, judul_grafik, lab
                 ax.annotate(
                     f"{val:.1f}%",
                     xy=(x_pos, val),
-                    xytext=(0, -12),
+                    xytext=(0, -4),
                     textcoords="offset points",
                     ha='center',
                     va='top',
-                    fontsize=8,
-                    fontweight='normal',
-                    color='#222222'
+                    rotation=50,
+                    fontsize=10.5,
+                    fontweight='bold',
+                    color='#111111'
                 )
             else:
                 ax.annotate(
                     f"{val:.1f}%",
                     xy=(x_pos, val),
-                    xytext=(0, 5),
+                    xytext=(0, 4),
                     textcoords="offset points",
                     ha='center',
                     va='bottom',
-                    fontsize=8,
-                    fontweight='normal',
-                    color='#222222'
+                    rotation=50,
+                    fontsize=10.5,
+                    fontweight='bold',
+                    color='#111111'
                 )
                 
-    ax.set_title(judul_grafik, fontsize=12, fontweight='bold', pad=15)
-    ax.set_xlabel("Instrumen Pengujian", fontsize=10, fontweight='bold', labelpad=10)
-    ax.set_ylabel(label_sumbu_y, fontsize=10, fontweight='bold', labelpad=10)
+    ax.set_title(judul_grafik, fontsize=14.5, fontweight='bold', pad=14)
+    ax.set_xlabel("Instrumen Pengujian", fontsize=12.5, fontweight='bold', labelpad=10)
+    ax.set_ylabel(label_sumbu_y, fontsize=12.5, fontweight='bold', labelpad=10)
+    ax.tick_params(axis='y', labelsize=11.5)
     ax.set_xticks(x)
-    ax.set_xticklabels(label_sumbu_x, fontsize=10, fontweight='bold')
+    ax.set_xticklabels(label_sumbu_x, fontsize=11.5, fontweight='bold')
     
     if batas_y is not None:
         ax.set_ylim(batas_y)
     
-    ax.legend(
-        frameon=True,
-        framealpha=0.9,
-        edgecolor='#cccccc',
-        fontsize=9,
-        loc='upper right' if nama_metrik == 'Total Return (%)' else 'lower right'
-    )
+    if nama_metrik == 'Total Return (%)':
+        ax.legend(
+            frameon=True,
+            framealpha=0.92,
+            edgecolor='#cccccc',
+            fontsize=11.5,
+            loc='upper right'
+        )
+    else:
+        ax.legend(
+            frameon=True,
+            framealpha=0.92,
+            edgecolor='#cccccc',
+            fontsize=11.5,
+            loc='lower center',
+            ncol=4
+        )
     
     plt.tight_layout()
     plt.savefig(output_filename, dpi=300, bbox_inches='tight')
@@ -145,7 +158,7 @@ def main():
         judul_grafik="Perbandingan Maximum Drawdown (MDD) Antarmode Pengujian dan Buy & Hold",
         label_sumbu_y="Maximum Drawdown (%)",
         output_filename="grafik_perbandingan_mdd.png",
-        batas_y=(-48, 5)
+        batas_y=(-55, 6)
     )
     
     # 2. Pembuatan Grafik Total Return (%)
@@ -156,7 +169,7 @@ def main():
         judul_grafik="Perbandingan Total Return (%) Antarmode Pengujian dan Buy & Hold",
         label_sumbu_y="Total Return (%)",
         output_filename="grafik_perbandingan_total_return.png",
-        batas_y=(-35, 195)
+        batas_y=(-64, 215)
     )
 
 if __name__ == '__main__':
