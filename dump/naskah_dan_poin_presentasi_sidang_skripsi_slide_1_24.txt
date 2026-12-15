@@ -1,0 +1,317 @@
+========================================================================
+PANDUAN PRESENTASI SIDANG SKRIPSI (SLIDE 1 - 24)
+Judul: Implementasi Strategi Trading Berbasis Aturan pada Multi-Indeks
+       Saham Amerika Serikat
+Nama : Putu Gde Kenzie Carlen Mataram (NIM: 71230994)
+========================================================================
+
+BAGIAN 1: PRESENTASI UTAMA (SLIDE 1 - 15 | DURASI: 10 - 12 MENIT)
+------------------------------------------------------------------------
+
+[SLIDE 1 — JUDUL TUGAS AKHIR]
+* Poin Singkat:
+  - Salam pembuka, sebut nama lengkap dan NIM.
+  - Bacakan judul skripsi.
+  - Sampaikan terima kasih singkat kepada Dosen Pembimbing I & II serta Dewan Penguji.
+* Teks Siap Ucap:
+  "Selamat pagi/siang Bapak dan Ibu Dewan Penguji. Perkenalkan, nama saya Putu Gde Kenzie Carlen Mataram dengan NIM 71230994. Pada kesempatan ini saya akan mempresentasikan tugas akhir saya yang berjudul Implementasi Strategi Trading Berbasis Aturan pada Multi-Indeks Saham Amerika Serikat. Terima kasih kepada Bapak Yuan Lukito dan Bapak Nugroho Agus Haryono selaku dosen pembimbing, serta Bapak dan Ibu penguji atas waktu yang diberikan."
+* Detail Teknis:
+  - Fokus utama skripsi berada pada rekayasa sistem rule-based yang transparan, bebas bias data masa depan (zero lookahead bias), dan berorientasi pada pengendalian risiko penurunan modal (Maximum Drawdown).
+
+------------------------------------------------------------------------
+
+[SLIDE 2 — LATAR BELAKANG & URGENSI PENELITIAN]
+* Poin Singkat:
+  - Masalah 1 (Manual): Lambat memantau banyak aset/skala waktu, keputusan subjektif, dan sulit diaudit.
+  - Masalah 2 (Buy & Hold): Terekspos krisis — jatuh -35% butuh kenaikan lebih dari +53% untuk impas.
+  - Masalah 3 (Aturan Konvensional): Parameter tunggal mudah overfitting dan stop-loss statis gampang tersentuh goyangan harga sesaat.
+  - Arah Solusi: Sistem rule-based simetris multi-timeframe (EMA + ATR Trailing Stop) terkalibrasi Grid Search.
+* Teks Siap Ucap:
+  "Penelitian ini berangkat dari tiga kendala utama dalam transaksi saham. Pertama, analisis manual sulit dilakukan secara konsisten lintas aset dan rentan bias emosi. Kedua, strategi pasif Buy and Hold memang memberi imbal hasil jangka panjang, tetapi sangat rentan saat krisis; secara matematis, penurunan modal sebesar 35% membutuhkan pemulihan lebih dari 53% hanya untuk kembali impas. Ketiga, sistem otomatis konvensional dengan parameter tunggal rawan overfitting, dan stop-loss statis mudah terpicu gejolak harga sesaat. Karena itu, penelitian ini merancang sistem berbasis aturan baku yang menggabungkan analisis multi-timeframe, indikator EMA, dan ATR Trailing Stop yang dioptimasi menggunakan Grid Search."
+* Detail Teknis:
+  - Penurunan asimetris (asymmetric drawdown): 1 / (1 - 0,35) - 1 = +53,85%. Angka ini menjelaskan mengapa menahan kejatuhan modal jauh lebih penting daripada sekadar mengejar profit maksimal.
+
+------------------------------------------------------------------------
+
+[SLIDE 3 — RUMUSAN MASALAH & TUJUAN PENELITIAN]
+* Poin Singkat:
+  - 01 Perancangan Sistem: Merancang strategi simetris multi-timeframe yang bebas lookahead bias.
+  - 02 Optimasi & Validasi: Mencari parameter optimal via Grid Search lintas 3 indeks (SPY, QQQ, DJI) dan memvalidasinya secara out-of-sample pada saham Apple (AAPL).
+  - 03 Evaluasi Risiko: Menguji kemampuan sistem memangkas Maximum Drawdown dibandingkan Buy & Hold.
+* Teks Siap Ucap:
+  "Berdasarkan latar belakang tersebut, terdapat tiga tujuan utama dalam penelitian ini. Pertama, merancang sistem trading algoritmik simetris berbasis multi-timeframe yang bebas dari lookahead bias. Kedua, menerapkan Grid Search secara bersamaan pada tiga indeks pasar saham Amerika Serikat—yaitu S&P 500, NASDAQ 100, dan Dow Jones—lalu memvalidasi parameternya di luar sampel pada saham tunggal Apple tanpa penyetelan ulang. Ketiga, mengevaluasi seberapa efektif sistem ini memangkas Maximum Drawdown dibandingkan strategi pasif Buy and Hold."
+* Detail Teknis:
+  - Alasan pemilihan 3 indeks + 1 saham tunggal: SPY mewakili pasar luas (500 perusahaan), QQQ mewakili sektor teknologi yang agresif, DJI mewakili 30 saham industri mapan (blue-chip), sedangkan AAPL menguji ketahanan parameter indeks saat menghadapi lompatan harga (price gap) saham tunggal.
+
+------------------------------------------------------------------------
+
+[SLIDE 4 — POSISI PENELITIAN (RESEARCH GAP)]
+* Poin Singkat:
+  - Kabbani & Duman (2022): DRL (TD3) bersifat black-box -> kita memakai rule-based yang transparan dan bisa diaudit.
+  - Saravanan & Devi (2025): SMA & Bollinger Bands pada satu saham -> kita memakai EMA multi-timeframe + ATR lintas 3 indeks dan uji out-of-sample AAPL.
+  - Lyukevich et al. (2020): MTF 3-EMA + Stochastic -> Stochastic diganti ATR Trailing Stop yang adaptif terhadap volatilitas.
+  - Dai et al. (2021): Trailing Stop tekan downside risk -> jarak stop kita ukur dinamis memakai ATR.
+  - Sukma & Namahoot (2025): Grid Search hanya in-sample satu aset -> kita memakai Grid Search agregat 3 indeks ditambah validasi out-of-sample.
+* Teks Siap Ucap:
+  "Posisi penelitian ini melengkapi lima studi terdahulu. Dibandingkan pendekatan Deep Reinforcement Learning milik Kabbani dan Duman yang bersifat kotak hitam, sistem berbasis aturan di sini transparan dan dapat diaudit per transaksinya. Penelitian ini juga mengadopsi kerangka multi-timeframe dari Lyukevich, tetapi mengganti osilator statis dengan ATR Trailing Stop dari Dai agar jarak pengaman menyesuaikan volatilitas pasar. Terakhir, jika Sukma dan Namahoot melakukan Grid Search hanya di dalam sampel pada satu aset, penelitian ini mengoptimasi parameter secara serentak pada tiga indeks sekaligus lalu memvalidasinya di luar sampel pada saham Apple."
+* Detail Teknis:
+  - Tidak perlu membacakan setiap baris tabel satu per satu; cukup sebut 3 pembeda utama: (1) transparan/bukan black-box, (2) proteksi trailing stop berbasis volatilitas ATR, dan (3) optimasi lintas 3 indeks + validasi out-of-sample.
+
+------------------------------------------------------------------------
+
+[SLIDE 5 — ALUR PENELITIAN & PENCEGAHAN LOOKAHEAD BIAS]
+* Poin Singkat:
+  - 7 Tahap Alur: Pustaka -> Pengumpulan Data -> Pembersihan (filter RTH & geser 1D) -> Desain & Grid Search (15.000 kombinasi/mode) -> Pengujian Backtest -> Evaluasi Hasil -> Kesimpulan.
+  - Dataset: SPY, QQQ, DJI dari Kaggle (2018-2024) dan AAPL dari yfinance (2024-2026).
+  - Pencegahan Lookahead Bias (.shift(1)): Indikator harian 1D digeser mundur 1 hari agar keputusan hari t murni memakai harga penutupan kemarin (t-1).
+* Teks Siap Ucap:
+  "Penelitian ini dijalankan dalam tujuh tahapan berurutan mulai dari studi pustaka hingga penarikan kesimpulan. Data historis yang digunakan terbagi menjadi dua kelompok: data in-sample periode 2018 hingga 2024 untuk tiga indeks pasar dari Kaggle, serta data out-of-sample periode 2024 hingga 2026 untuk saham Apple dari yfinance. Pada tahap prapemrosesan, seluruh data per jam disaring hanya pada jam perdagangan reguler bursa Amerika Serikat, lalu indikator tren harian digeser mundur satu hari menggunakan fungsi .shift(1). Langkah ini krusial agar saat sistem mengambil keputusan pada jam berapa pun di hari ini, data tren harian yang dibaca murni berasal dari harga penutupan resmi kemarin dan terhindar dari lookahead bias."
+* Detail Teknis:
+  - Jam perdagangan reguler bursa AS (Regular Trading Hours / RTH): pukul 09:00 - 16:00 EST.
+  - Acuan pencegahan bias waktu nyata (Point-in-Time): Fonseca (2026).
+
+------------------------------------------------------------------------
+
+[SLIDE 6 — STRATEGI (1/3): FILTER TREN MAKRO 1D]
+* Poin Singkat:
+  - Peran Grafik 1D: Kompas arah tren besar agar sistem tidak melawan arus utama.
+  - Indikator: Pasangan EMA 12 dan EMA 26 ditambah ambang jarak aman delta = 0,002 (0,2%).
+  - Aturan Bullish: EMA12(t-1) > EMA26(t-1) x (1 + 0,002) hasil pergeseran .shift(1).
+  - Aturan Short: Pencerminan simetrisnya (EMA12(t-1) < EMA26(t-1) x (1 - 0,002)).
+* Teks Siap Ucap:
+  "Masuk ke perancangan strategi yang dibagi menjadi tiga lapis. Lapis pertama adalah penyaring tren makro pada grafik harian 1D menggunakan pasangan EMA 12 dan EMA 26. Untuk mencegah sinyal palsu saat pasar bergerak mendatar, kami menambahkan zona penyangga atau ambang jarak aman sebesar 0,2%. Tren dinyatakan naik apabila EMA 12 dari penutupan kemarin berada di atas EMA 26 melewati ambang 0,2% tersebut. Jika syarat tren harian ini belum terpenuhi, sistem tidak akan mencari peluang masuk di grafik per jam. Untuk posisi jual atau Short, aturannya merupakan pencerminan simetrisnya."
+* Detail Teknis:
+  - EMA dipilih dibanding SMA karena memberi bobot lebih besar pada harga terbaru sehingga lebih cepat merespons perubahan tren.
+  - Ambang delta hanya dipakai saat masuk (entry) untuk menyaring pasar sideways, tetapi sengaja ditiadakan saat keluar (Macro Reversal) agar sistem tidak terlambat keluar ketika tren melemah.
+
+------------------------------------------------------------------------
+
+[SLIDE 7 — STRATEGI (2/3): PEMICU ENTRY MIKRO 1H]
+* Poin Singkat:
+  - Peran Grafik 1H: Menunggu harga koreksi sebentar (pullback) di garis EMA 46 agar titik masuk presisi.
+  - 4 Urutan Entry Long:
+    1. Tren harian 1D bullish dan harga berada dalam tren naik di atas EMA 46.
+    2. Pullback (t-1): Harga terendah 1 jam sebelumnya menyentuh atau turun ke bawah EMA 46.
+    3. Kemiringan: Garis EMA 46 tetap datar atau menanjak.
+    4. Entry Long (t): Harga penutupan jam berjalan memantul ditutup kembali di atas EMA 46.
+* Teks Siap Ucap:
+  "Setelah tren harian dikonfirmasi naik, sistem turun ke lapis kedua pada grafik 1 jam menggunakan EMA 46 untuk mencari titik masuk saat harga mengalami koreksi sementara atau pullback. Posisi beli baru dieksekusi jika tiga kondisi mikro terjadi bersamaan: pertama, harga terendah pada satu jam sebelumnya sempat turun menyentuh atau menembus ke bawah EMA 46; kedua, kemiringan garis EMA 46 tetap datar atau menanjak; dan ketiga, harga penutupan pada jam berjalan berhasil memantul ditutup kembali di atas garis EMA 46. Begitu ketiga syarat ini terpenuhi, sistem membeli aset pada harga penutupan bar tersebut."
+* Detail Teknis:
+  - Penyebutan indeks di kode Backtesting.py: bar berjalan saat penutupan dinotasikan t ([-1]), sedangkan satu jam sebelumnya dinotasikan t-1 ([-2]).
+
+------------------------------------------------------------------------
+
+[SLIDE 8 — STRATEGI (3/3): ATR TRAILING STOP, EXIT & COOLDOWN]
+* Poin Singkat:
+  - 1. Stop-Loss Awal: Langsung dipasang sebesar 5,2 x ATR 23 di bawah harga masuk.
+  - 2. Ambang Profit (>= 2,3%): Mekanisme ratchet (penguncian) baru aktif setelah keuntungan mengambang mencapai minimal 2,3%.
+  - 3. Searah Tren (Ratchet): Batas jual hanya bergeser naik mengikuti kenaikan harga dan tidak pernah turun kembali.
+  - 4. Kondisi Exit: Keluar jika harga penutupan menyentuh batas ATR atau tren makro harian berbalik arah.
+  - 5. Cooldown: Jeda 6 bar setelah posisi ditutup sebelum mencari sinyal baru.
+* Teks Siap Ucap:
+  "Lapis ketiga mengatur perlindungan modal dan aturan keluar. Begitu posisi beli terbuka, sistem langsung memasang stop-loss awal pada jarak 5,2 kali ATR 23 di bawah harga masuk. Ketika keuntungan mengambang mencapai minimal 2,3%, mekanisme ratchet aktif sehingga garis batas jual mulai bergeser naik mengunci keuntungan, dan tidak pernah diturunkan kembali meskipun harga berbalik melemah. Posisi akan ditutup otomatis jika harga penutupan menyentuh batas ATR Trailing Stop tersebut, atau jika tren makro harian berbalik arah. Setelah posisi ditutup, sistem memberlakukan masa jeda atau cooldown selama 6 bar untuk mencegah transaksi berulang secara berlebihan."
+* Detail Teknis:
+  - Perbedaan utama dengan stop-loss biasa: stop-loss biasa mematok persentase kaku, sedangkan ATR Trailing Stop melebar otomatis saat volatilitas pasar tinggi dan merapat saat pasar tenang.
+
+------------------------------------------------------------------------
+
+[SLIDE 9 — OPTIMASI GRID SEARCH & SIMULASI]
+* Poin Singkat:
+  - Pengaturan Simulasi: FractionalBacktest, modal awal $1.000, komisi 0,03% per eksekusi.
+  - Ruang Cari: 15.000 kombinasi per mode lintas 3 indeks (SPY, QQQ, DJI).
+  - Tujuan Optimasi: Rata-rata Return tertinggi dengan rata-rata MDD terdangkal sebagai pemecah seri.
+  - Preset Terpilih: OPT_LONG_ONLY (Avg Return +50,30%, Avg MDD -16,61%) mengungguli OPT_SHORT_ONLY (+2,04%) dan OPT_COMBINED (+34,34%).
+* Teks Siap Ucap:
+  "Untuk menentukan nilai parameter terbaik tanpa menebak secara manual, kami menjalankan optimasi Grid Search sebanyak 15.000 kombinasi per mode secara serentak pada tiga indeks acuan. Simulasi dijalankan memakai FractionalBacktest dengan modal awal 1.000 dolar dan biaya komisi 0,03% per transaksi. Pemeringkatan dilakukan berdasarkan rata-rata imbal hasil tertinggi lintas tiga indeks, dengan Maximum Drawdown terdangkal sebagai pemecah seri. Hasilnya, preset OPT_LONG_ONLY terpilih sebagai konfigurasi terbaik karena mencetak rata-rata keuntungan 50,30% dengan penyusutan modal rata-rata paling dangkal, yakni minus 16,61%."
+* Detail Teknis:
+  - Asal angka 15.000 kombinasi: 5 x 5 x 5 x 6 x 5 x 4 = 15.000 kombinasi per mode (total 45.000 kombinasi atau 135.000 simulasi lintas 3 indeks), dieksekusi paralel lewat param_grid_search.py.
+  - Alasan memakai FractionalBacktest (0,0001 unit): harga 1 unit indeks (seperti QQQ atau DJI) melebihi modal awal $1.000 sehingga dibutuhkan pembelian pecahan.
+
+------------------------------------------------------------------------
+
+[SLIDE 10 — HASIL UTAMA: PROTEKSI MODAL (MAXIMUM DRAWDOWN)]
+* Poin Singkat:
+  - Capaian Utama: Mode Long-Only memangkas MDD sebesar 38,05% hingga 67,60% di seluruh instrumen uji.
+  - Rincian MDD (Sistem vs Buy & Hold):
+    * QQQ: -12,07% vs -37,25% (pangkas 67,60%).
+    * SPY: -14,46% vs -34,67% (pangkas 58,29%).
+    * AAPL (Validasi): -18,91% vs -33,32% (pangkas 43,25%).
+    * DJI: -23,31% vs -37,63% (pangkas 38,05%).
+  - Efisiensi Waktu: Exposure Time (waktu aktif di pasar) di bawah 50% (39,86% - 49,16%).
+* Teks Siap Ucap:
+  "Hasil pengujian menunjukkan bahwa mode Long-Only berhasil menjalankan fungsi utamanya dalam melindungi modal. Di keempat instrumen uji, sistem memangkas Maximum Drawdown sebesar 38,05% hingga 67,60% dibandingkan Buy and Hold. Pemangkasan terbesar terjadi pada NASDAQ 100 atau QQQ, di mana penurunan modal ditekan dari minus 37,25% menjadi hanya minus 12,07%. Pada saham validasi Apple pun, kejatuhan modal tetap terpangkas 43,25%. Menariknya, perlindungan ini dicapai dengan waktu eksposur pasar di bawah 50%, artinya lebih dari separuh waktu pengujian modal tersimpan aman sebagai kas."
+* Detail Teknis:
+  - Jika penguji bertanya kenapa MDD DJI masih di atas 20% (-23,31%), jelaskan bahwa karakter indeks DJI bergerak lebih mendatar (sideways) dibanding QQQ/SPY, tetapi angka tersebut tetap memangkas kerugian terdalam Buy & Hold DJI (-37,63%) lebih dari sepertiganya.
+
+------------------------------------------------------------------------
+
+[SLIDE 11 — HASIL UTAMA: RETURN & EFISIENSI RISIKO]
+* Poin Singkat:
+  - Total Return Absolut: Masih di bawah Buy & Hold karena modal hanya aktif di pasar <50% waktu.
+  - Keunggulan Efisiensi Risiko: Rasio Sharpe, Calmar, dan Sortino sistem mengungguli Buy & Hold pada indeks bertren kuat:
+    * QQQ: Sharpe 0,92 vs 0,80 | Calmar 0,89 vs 0,46 | Sortino 1,33 vs 1,14.
+    * SPY: Sharpe 0,67 vs 0,66 | Calmar 0,39 vs 0,32 | Sortino 0,95 vs 0,91.
+  - DJI & Validasi AAPL: Masih di bawah Buy & Hold (AAPL Return +3,41% vs +46,22%).
+* Teks Siap Ucap:
+  "Jika dilihat dari total keuntungan absolut, angka return sistem memang berada di bawah Buy and Hold karena sistem tidak selalu berada di pasar sepanjang tren naik panjang. Namun, apabila diukur berdasarkan keseimbangan keuntungan terhadap risiko yang ditanggung melalui rasio Sharpe, Calmar, dan Sortino, sistem ini justru mengungguli Buy and Hold pada indeks yang memiliki tren kuat seperti QQQ dan SPY. Pada QQQ misalnya, rasio Calmar sistem mencapai 0,89, hampir dua kali lipat dibandingkan Buy and Hold sebesar 0,46. Sementara itu, pada indeks DJI yang cenderung menyamping dan validasi saham tunggal Apple, rasio efisiensi risikonya masih berada di bawah Buy and Hold."
+* Detail Teknis:
+  - Penjelasan 1 kalimat jika ditanya arti rasio: Sharpe mengukur keuntungan per satuan gejolak total; Sortino mengukur keuntungan per satuan gejolak rugi saja; Calmar membandingkan keuntungan tahunan terhadap kejatuhan modal terdalam (MDD).
+
+------------------------------------------------------------------------
+
+[SLIDE 12 — ANALISIS TRANSAKSI MIKRO (OPT_LONG_ONLY)]
+* Poin Singkat:
+  - Kualitas Untung-Rugi Indeks: Payoff Ratio stabil di atas 1,25 (1,29 - 1,49) dan tekanan rugi sesaat (MAE) terjaga dangkal (-1,24% hingga -1,44%).
+  - Pelemahan di Validasi AAPL: Payoff Ratio turun ke 0,90 dan MAE melebar ke -3,37% meskipun Win Rate-nya 57,14%.
+  - Dua Angka Kunci: Durasi rata-rata transaksi 14-20 hari (swing trading, bebas overtrading) dan 97,67% penutupan posisi dikendalikan oleh ATR Trailing Stop (336/344 transaksi Combined).
+* Teks Siap Ucap:
+  "Audit pada tingkat transaksi mikro menjelaskan perilaku strategi ini secara lebih rinci. Pada ketiga indeks acuan, sistem menghasilkan Payoff Ratio yang sehat antara 1,29 hingga 1,49 dengan rata-rata tekanan kerugian sesaat atau MAE yang sangat dangkal di kisaran minus 1,24% hingga minus 1,44%. Durasi rata-rata penahanan posisi berkisar antara 14 hingga 20 hari kalender, yang membuktikan sistem bekerja sebagai swing trading jangka menengah dan terhindar dari overtrading. Selain itu, 97,67% penutupan posisi dikendalikan langsung oleh ATR Trailing Stop. Namun pada validasi saham tunggal Apple, Payoff Ratio turun menjadi 0,90 dan MAE melebar ke minus 3,37%."
+* Detail Teknis:
+  - MAE (Maximum Adverse Excursion): kerugian mengambang terdalam selama posisi dibuka.
+  - MFE (Maximum Favorable Excursion): keuntungan mengambang tertinggi yang sempat tercapai sebelum posisi ditutup.
+
+------------------------------------------------------------------------
+
+[SLIDE 13 — TEMUAN KRITIS & KETERBATASAN SISTEM]
+* Poin Singkat:
+  - 01 Kegagalan Short-Only (-3,31% s.d. -19,86%): Pasar saham AS punya kecenderungan naik jangka panjang (upward drift) dan pantulan naik (rebound) cepat, sehingga posisi jual terus merugi dan menurunkan kinerja mode Combined.
+  - 02 Penurunan Kinerja AAPL (+3,41%) & Bukti Uji Silang: Parameter indeks terlalu longgar menghadapi price gap saham tunggal; saat diuji silang memakai preset lebih rapat (OPT_SHORT_ONLY), kinerja Long-Only AAPL naik ke +6,42% dengan MDD -14,47%.
+  - 03 Keterbatasan Sistem: Parameter bersifat statis di semua kondisi pasar dan alokasi modal tetap tanpa penyesuaian volatilitas.
+* Teks Siap Ucap:
+  "Dari seluruh pengujian, kami mencatat tiga temuan kritis. Pertama, mode penjualan atau Short-Only mengalami kerugian di seluruh instrumen antara minus 3,31% hingga minus 19,86% karena pasar saham Amerika Serikat memiliki kecenderungan naik jangka panjang (upward drift) dan koreksi turunnya sering diikuti pantulan naik yang cepat. Hal ini ikut menyeret turun kinerja mode gabungan Combined. Kedua, tipisnya keuntungan pada saham validasi Apple sebesar 3,41% disebabkan oleh lompatan harga pembukaan (price gap) saham tunggal yang menembus batas pengaman indeks yang terlalu longgar. Saat kami lakukan uji silang memakai setelan yang lebih rapat, imbal hasil Long-Only Apple meningkat menjadi 6,42% dengan penyusutan modal membaik ke minus 14,47%. Ketiga, parameter sistem masih bersifat tetap di seluruh fase pasar."
+* Detail Teknis:
+  - Parameter lebih rapat pada uji silang OPT_SHORT_ONLY: EMA 30, ATR 7, dan pengali k = 4,0. Bukti ini menunjukkan kelemahan AAPL bukan kesalahan kode, melainkan ketidaksesuaian karakter volatilitas indeks vs saham tunggal.
+
+------------------------------------------------------------------------
+
+[SLIDE 14 — KESIMPULAN & SARAN]
+* Poin Singkat:
+  - 3 Kesimpulan (Menjawab 3 Rumusan Masalah):
+    1. Sistem multi-timeframe simetris bebas lookahead (.shift(1)) berhasil dibangun; 97,67% penutupan posisi diatur adaptif oleh ATR Trailing Stop.
+    2. Grid Search agregat pada 3 indeks efektif mencegah overfitting indeks, tetapi memiliki batas adaptasi saat langsung diterapkan pada saham tunggal (AAPL).
+    3. Mode Long-Only memangkas Maximum Drawdown sebesar 38,05% - 67,60% dibanding Buy & Hold dengan waktu eksposur di bawah 50%.
+  - 3 Saran Pengembangan:
+    1. Optimasi berkala (walk-forward optimization) dan deteksi rezim pasar adaptif.
+    2. Ukuran posisi dinamis (volatility targeting / risk-parity) berbasis jarak stop-loss awal.
+    3. Pengujian lanjutan pada pasar dua arah seperti valuta asing (forex).
+* Teks Siap Ucap:
+  "Sebagai penutup, penelitian ini menyimpulkan tiga hal utama. Pertama, rancangan sistem perdagangan algoritmik multi-timeframe yang bebas lookahead bias berhasil diimplementasikan, dengan 97,67% penutupan transaksi dikendalikan secara adaptif oleh ATR Trailing Stop. Kedua, optimasi Grid Search lintas tiga indeks terbukti mencegah overfitting pada indeks pasar, meskipun masih terbatas saat diterapkan tanpa kalibrasi ulang pada saham tunggal seperti Apple. Ketiga, strategi Long-Only berhasil memangkas Maximum Drawdown sebesar 38,05% hingga 67,60% dibandingkan Buy and Hold dengan waktu eksposur modal di bawah separuh periode pengujian. Untuk pengembangan selanjutnya, disarankan penerapan walk-forward optimization, pengaturan ukuran modal berbasis volatilitas, serta pengujian pada pasar dua arah seperti forex."
+* Detail Teknis:
+  - Pastikan ketiga poin kesimpulan diucapkan sejalan dengan urutan 3 rumusan masalah pada Slide 3.
+
+------------------------------------------------------------------------
+
+[SLIDE 15 — PENUTUP / SESI TANYA JAWAB]
+* Poin Singkat:
+  - Ucapkan terima kasih dan kembalikan waktu kepada moderator / ketua sidang.
+* Teks Siap Ucap:
+  "Demikian presentasi tugas akhir yang dapat saya sampaikan. Terima kasih atas perhatian Bapak dan Ibu Dewan Penguji. Selanjutnya saya persilakan apabila ada pertanyaan, kritik, maupun saran."
+* Detail Teknis:
+  - Siapkan navigasi cepat untuk membuka Slide Cadangan (Slide 16-24) saat sesi tanya jawab dengan mengetik nomor slide lalu menekan tombol Enter di mode Slide Show.
+
+
+========================================================================
+BAGIAN 2: SLIDE CADANGAN / LAMPIRAN TANYA JAWAB (SLIDE 16 - 24)
+(Gunakan bagian ini apabila penguji menanyakan detail teknis tertentu)
+========================================================================
+
+[SLIDE 16 — CADANGAN: PENGUMPULAN & PRAPEMROSESAN DATA (TABEL 4.1)]
+* Poin Singkat:
+  - 4 Tahap Prapemrosesan: (1) Normalisasi kolom OHLCV & urut waktu, (2) Filter akhir pekan & RTH 09:00-16:00 EST, (3) Hitung EMA 12 & EMA 26 pada 1D penuh lalu .shift(1), (4) Potong periode uji, left join + forward-fill ke 1H, hapus NaN (hasil akhir 0 NaN).
+  - Tabel 4.1: Penyaringan RTH membuang 22.292 - 23.903 baris per indeks hingga tersisa sampel homogen (~12.800 bar 1H per indeks) dan 3.465 bar bersih untuk AAPL.
+* Teks Siap Ucap:
+  "Pada proses pembersihan data di Slide 16, penyaringan jam perdagangan reguler bursa Amerika Serikat pukul 09.00 hingga 16.00 EST membuang lebih dari 22 ribu baris data pra-bursa, pasca-bursa, dan akhir pekan pada masing-masing indeks. Hasilnya adalah sampel per jam yang sangat seimbang di kisaran 12.800 bar untuk ketiga indeks, serta 3.465 bar untuk saham Apple dengan nol nilai kosong. Indikator EMA harian juga dihitung sebelum pemotongan periode uji agar nilainya sudah konvergen sejak hari pertama simulasi."
+* Detail Teknis:
+  - Alasan AAPL membuang 0 baris pada Tabel 4.1: data AAPL diunduh dari yfinance dengan parameter prepost=False sehingga data luar jam reguler otomatis tidak terunduh sejak awal.
+
+------------------------------------------------------------------------
+
+[SLIDE 17 — CADANGAN: ALUR SHORT (1/3) — FILTER TREN MAKRO 1D]
+* Poin Singkat:
+  - Pencerminan simetris dari aturan Long di grafik harian 1D.
+  - Syarat Tren Turun (Bearish): EMA12(t-1) < EMA26(t-1) x (1 - 0,002) hasil pergeseran .shift(1).
+* Teks Siap Ucap:
+  "Untuk membuka posisi jual atau Short, sistem menerapkan pencerminan simetris dari aturan beli. Pada grafik harian 1D, garis EMA 12 dari penutupan kemarin harus berada di bawah EMA 26 melewati ambang batas aman minus 0,2%."
+* Detail Teknis:
+  - Tujuan merancang aturan Short yang simetris adalah menguji secara ilmiah apakah satu kerangka logika yang sama mampu bekerja dua arah pada bursa saham AS.
+
+------------------------------------------------------------------------
+
+[SLIDE 18 — CADANGAN: ALUR SHORT (2/3) — PEMICU ENTRY MIKRO 1H]
+* Poin Singkat:
+  - 4 Tahap Entry Short pada 1H: (1) Tren 1D bearish dan harga di bawah EMA 46, (2) Pullback naik (t-1): harga tertinggi sebelumnya menyentuh/menembus ke atas EMA 46, (3) Kemiringan EMA 46 datar atau menurun, (4) Entry Short (t): harga penutupan ditutup kembali di bawah EMA 46.
+* Teks Siap Ucap:
+  "Di grafik 1 jam, sistem menunggu harga memantul naik sementara menyentuh garis EMA 46 dari bawah pada satu jam sebelumnya. Jika kemiringan EMA 46 tetap menurun dan harga penutupan jam berjalan kembali ditutup di bawah EMA 46, barulah sistem membuka posisi jual."
+* Detail Teknis:
+  - Semua ambang dan periode pada Slide 17-19 mengikuti preset OPT_SHORT_ONLY atau pencerminan OPT_LONG_ONLY pada mode Combined.
+
+------------------------------------------------------------------------
+
+[SLIDE 19 — CADANGAN: ALUR SHORT (3/3) — ATR TRAILING STOP, EXIT & COOLDOWN]
+* Poin Singkat:
+  - 1. Stop-Loss Awal: 5,2 x ATR 23 di atas harga masuk.
+  - 2. Ambang Profit (>= 2,3%): Mengaktifkan ratchet saat harga turun minimal 2,3% dari harga masuk.
+  - 3. Searah Tren: Batas trailing stop hanya bergeser turun mengikuti penurunan harga dan tidak pernah naik kembali.
+  - 4. Exit & Cooldown: Keluar jika harga penutupan >= TS atau Macro Reversal, lalu jeda 6 bar.
+* Teks Siap Ucap:
+  "Pada posisi jual, stop-loss awal dipasang di atas harga masuk. Begitu keuntungan mencapai ambang minimal, garis batas pengaman mulai bergeser turun satu arah mengikuti penurunan harga dan tidak pernah dinaikkan kembali, lalu posisi ditutup jika harga berbalik menembus batas ATR tersebut atau tren harian berubah naik."
+* Detail Teknis:
+  - Contoh transaksi Short pada grafik ini berhasil membukukan keuntungan sebesar +7,19% pada fase penurunan awal 2022 sebelum tren kembali berbalik naik.
+
+------------------------------------------------------------------------
+
+[SLIDE 20 — CADANGAN: ARSITEKTUR LOGIKA STRATEGI (SymmetricMTFStrategy)]
+* Poin Singkat:
+  - Dua cabang utama pada setiap penutupan bar 1H (next()):
+    * Cabang Tanpa Posisi (not self.position): Cek data >= EMA 46 (warm-up) -> cek jeda >= Cooldown -> cek sinyal Long / Short -> buka posisi & pasang batas stop awal.
+    * Cabang Posisi Aktif (self.position): Cek apakah profit >= batas minimal -> perbarui trailing stop satu arah -> jika harga sentuh trailing stop atau tren harian berbalik -> tutup posisi & reset penghitung jeda ke 0.
+* Teks Siap Ucap:
+  "Diagram alir ini menggambarkan alur eksekusi di dalam kelas SymmetricMTFStrategy pada setiap penutupan bar 1 jam. Jika portofolio sedang kosong, sistem memeriksa kecukupan data pemanasan indikator dan masa jeda sebelum mengevaluasi sinyal beli atau jual. Sebaliknya, jika sedang memegang posisi aktif, sistem memperbarui batas ATR Trailing Stop secara satu arah lalu memeriksa syarat keluar sebelum mereset penghitung jeda kembali ke nol."
+* Detail Teknis:
+  - Pengecekan portofolio kosong memastikan tidak pernah terjadi penumpukan posisi (pyramiding / averaging down) maupun posisi beli dan jual bersamaan (hedging).
+
+------------------------------------------------------------------------
+
+[SLIDE 21 — CADANGAN: KOMPARASI MODE TRANSAKSI PADA PRESET OPT_LONG_ONLY]
+* Poin Singkat:
+  - Membandingkan performa Buy & Hold, Long-Only, Short-Only, dan Combined memakai parameter yang sama (OPT_LONG_ONLY) pada seluruh aset.
+  - Bukti Dampak Short: Mode Short-Only rugi di seluruh aset (-3,31% sampai -19,86%), sehingga saat digabung ke Combined langsung menurunkan return dan memperdalam MDD (contoh: DJI turun dari +17,69% menjadi -4,95% dengan MDD memburuk dari -23,31% ke -39,38%).
+* Teks Siap Ucap:
+  "Tabel komparasi pada Slide 21 membuktikan secara langsung dampak penggabungan posisi jual ke dalam sistem. Menggunakan setelan parameter yang sama, mode Long-Only mencetak keuntungan positif di seluruh aset, sedangkan mode Short-Only selalu berakhir rugi. Akibatnya, saat keduanya dijalankan bersamaan pada mode Combined, kerugian transaksi jual ikut menggerus keuntungan transaksi beli dan memperdalam penyusutan modal."
+* Detail Teknis:
+  - Angka penting untuk dibandingkan: pada QQQ, Long-Only mencetak +90,78% (MDD -12,07%), sedangkan Combined turun menjadi +61,63% (MDD -25,62%).
+
+------------------------------------------------------------------------
+
+[SLIDE 22 — CADANGAN: UJI SILANG & FENOMENA UPWARD DRIFT]
+* Poin Singkat:
+  - Grafik Kiri: Memperlihatkan kemiringan naik jangka panjang (upward drift) QQQ periode 2018-2024 yang membatasi ruang gerak posisi Short.
+  - Tabel Kanan (Uji Silang Preset OPT_SHORT_ONLY): Ketika parameter lebih rapat (EMA 30, ATR 7, k=4,0) diuji silang pada mode Long-Only, kinerja saham validasi AAPL melonjak dari +3,41% menjadi +6,42% dengan MDD membaik dari -18,91% ke -14,47% dan Profit Factor 1,32.
+* Teks Siap Ucap:
+  "Slide 22 menyajikan dua bukti pendukung. Grafik di sisi kiri memperlihatkan kecenderungan tren naik jangka panjang pada indeks QQQ selama periode 2018 hingga 2024 yang membuat fase penurunan harga berlangsung singkat. Sementara itu, tabel di sisi kanan menunjukkan hasil uji silang menggunakan parameter yang lebih rapat dari preset OPT_SHORT_ONLY. Ketika parameter yang lebih responsif ini diterapkan pada mode beli saham Apple, keuntungannya naik hampir dua kali lipat ke 6,42% dan penyusutan modalnya membaik ke minus 14,47%."
+* Detail Teknis:
+  - Makna Profit Factor 1,32: total keuntungan kotor dari seluruh transaksi menang pada AAPL bernilai 1,32 kali lebih besar daripada total kerugian kotor transaksi kalah.
+
+------------------------------------------------------------------------
+
+[SLIDE 23 — CADANGAN: AUDIT DATA & TRANSAKSI]
+* Poin Singkat:
+  - Tabel Kiri (Durasi Rata-Rata): Posisi Long bertahan 14,60 - 20,26 hari kalender, jauh lebih lama daripada posisi Short yang hanya bertahan 10,09 - 11,21 hari kalender.
+  - Tabel Kanan (Alasan Keluar Mode Combined): Dari total 344 transaksi, sebanyak 336 transaksi (97,67%) ditutup oleh ATR Trailing Stop, hanya 7 transaksi (2,03%) oleh Macro Reversal, dan 1 transaksi karena batas akhir data (End of Data).
+* Teks Siap Ucap:
+  "Audit transaksi pada Slide 23 memperlihatkan dua hal. Pertama, rata-rata durasi menahan posisi beli berkisar antara 14 sampai 20 hari, sedangkan posisi jual hanya bertahan 10 sampai 11 hari karena lebih cepat terhenti oleh pantulan naik pasar. Kedua, dari 344 transaksi pada mode gabungan, 97,67% penutupan posisi dilakukan secara otomatis oleh mekanisme ATR Trailing Stop, yang membuktikan bahwa penguncian keuntungan dan pembatasan rugi berjalan dominan sesuai rancangan."
+* Detail Teknis:
+  - Satu transaksi End of Data terjadi pada saham AAPL di akhir periode pengujian (20 November 2026) karena posisi masih terbuka saat data historis berakhir.
+
+------------------------------------------------------------------------
+
+[SLIDE 24 — CADANGAN: FORMULASI MATEMATIS & PENCEGAHAN BIAS EVALUASI]
+* Poin Singkat:
+  - 1. Filter Tren Makro 1D (.shift(1)): EMA12(t-1) > EMA26(t-1) x (1 + delta) untuk Long dan < EMA26(t-1) x (1 - delta) untuk Short.
+  - 2. True Range & ATR: TR(t) = max(H(t)-L(t), |H(t)-C(t-1)|, |L(t)-C(t-1)|) lalu diratakan dengan EMA periode N_ATR.
+  - 3. Ratcheting ATR Trailing Stop: TS(t) = max(TS(t-1), C(t) - k * ATR(t)) untuk Long (aktif saat profit >= p_min).
+  - 4. Isolasi Jendela MAE/MFE: Dihitung mulai entry_bar + 1 sampai exit_bar karena eksekusi order terjadi pada penutupan bar (trade_on_close = True).
+* Teks Siap Ucap:
+  "Slide 24 merangkum empat formulasi matematis utama di balik kode program, mulai dari penyaring tren harian dengan pergeseran .shift(1), perhitungan volatilitas True Range dan ATR, hingga fungsi penguncian satu arah ATR Trailing Stop menggunakan operator maksimum untuk posisi beli dan minimum untuk posisi jual. Pada poin keempat, perhitungan MAE dan MFE baru dimulai satu bar setelah bar masuk (entry_bar + 1) karena simulasi mengeksekusi pembelian tepat pada detik penutupan bar sinyal (trade_on_close = True), sehingga fluktuasi harga di dalam bar sinyal terjadi sebelum aset benar-benar dimiliki."
+* Detail Teknis:
+  - Penghitungan MAE/MFE mulai entry_bar + 1 mencegah bias urutan eksekusi (Stop-Exit Sequencing Violations menurut Fonseca, 2026).
